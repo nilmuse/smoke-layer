@@ -1,8 +1,8 @@
 {
   "name": "smoke-layer",
-  "version": "2.0.3",
-  "description": "A lightweight animated smoke layer for HTML elements using Canvas 2D",
-  "author": "Maxim <m@nilmuse.com>",
+  "version": "2.0.4",
+  "description": "Animated Canvas 2D smoke and fog effects for decorative web backgrounds and overlays.",
+  "author": "Max Gordeev <m@nilmuse.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -66,15 +66,14 @@
     "typescript": "6.0.3"
   },
   "keywords": [
-    "typescript",
-    "javascript",
-    "canvas",
-    "canvas2d",
     "smoke",
     "fog",
+    "smoke-animation",
+    "smoke-effect",
+    "fog-effect",
+    "canvas",
+    "canvas-animation",
     "particles",
-    "animation",
-    "background",
-    "browser"
+    "animated-background"
   ]
 }
