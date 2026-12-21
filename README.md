@@ -1,6 +1,6 @@
 # smoke-layer
 
-Add animated smoke to an HTML container with a Canvas 2D layer and your own texture image.
+Add animated smoke to an HTML container using Canvas 2D and your own texture image.
 
 [![npm](https://img.shields.io/npm/v/smoke-layer.svg?colorB=brightgreen)](https://www.npmjs.com/package/smoke-layer)
 [![NPM Downloads](https://img.shields.io/npm/dm/smoke-layer.svg?style=flat)](https://www.npmjs.com/package/smoke-layer)
@@ -15,9 +15,9 @@ npm install smoke-layer
 
 ## Quick start
 
-In a browser app with a bundler, serve a smoke texture with a transparent background at `/images/fog.png`. The texture is supplied by your app.
+In a browser app that uses a bundler, serve your own smoke texture with a transparent background at `/images/fog.png`.
 
-Add a container with a visible size:
+Add a container with a nonzero width and height:
 
 ```html
 <div id="smoke-layer" class="smoke-preview" aria-hidden="true"></div>
@@ -31,7 +31,7 @@ Add a container with a visible size:
 }
 ```
 
-Run this TypeScript module after the container exists:
+Run this TypeScript module once the container is in the DOM:
 
 ```ts
 import { SmokeLayer } from 'smoke-layer';
@@ -72,15 +72,15 @@ Pass these options to `new SmokeLayer(options)`:
 | `container` | `HTMLElement` | Required | Element that receives the smoke canvas. |
 | `texture` | `string` | Required | URL of the smoke texture image. |
 | `tintColor` | `string` | `'#ffffff'` | Hex tint color, in `#rgb` or `#rrggbb` form. |
-| `opacity` | `number` | `0.3` | Global smoke opacity, from `0` to `1`. |
-| `smokeDensity` | `number` | `1` | Density multiplier for automatic particle count. |
-| `particleScale` | `number` | `1` | Scale multiplier for automatic particle sizing. |
-| `particleSize` | `number` | `undefined` | Fixed particle size in pixels. When omitted, size is calculated from the container. |
-| `particleCount` | `number` | `undefined` | Fixed particle count. When omitted, count is calculated from the smoke area and density. |
+| `opacity` | `number` | `0.3` | Opacity multiplier applied to each particle, clamped to the range from `0` to `1`. |
+| `smokeDensity` | `number` | `1` | Multiplier for particle density when the count is automatic. |
+| `particleScale` | `number` | `1` | Scale factor for automatically sized particles. |
+| `particleSize` | `number` | `undefined` | Base particle size in pixels. Actual size varies by particle, depth, and pulse. If omitted, the base size is calculated from the container dimensions. |
+| `particleCount` | `number` | `undefined` | Requested particle count, rounded to the nearest integer and limited to the range from `1` to `maxParticleCount`. If omitted, the count is calculated from the smoke area and density. |
 | `maxParticleCount` | `number` | `420` | Upper limit for particle count. |
 | `maxDpr` | `number` | `2` | Maximum device pixel ratio used for the canvas drawing buffer. |
-| `windX` | `number` | `6` | Horizontal drift speed in pixels per second. |
-| `windY` | `number` | `-8` | Vertical drift speed in pixels per second. |
+| `windX` | `number` | `6` | Base horizontal drift speed in pixels per second, adjusted by particle-specific drift and depth. |
+| `windY` | `number` | `-8` | Base vertical drift speed in pixels per second, adjusted by particle-specific drift and depth. |
 | `turbulence` | `number` | `1` | Multiplier for sway, pulse, and depth movement. |
 | `animationSpeed` | `number` | `1` | Time scale for animation updates. |
 
@@ -92,7 +92,7 @@ Pass these options to `new SmokeLayer(options)`:
 
 ## Adjust smoke motion
 
-As an alternative to the instance in Quick start, use the same `container` and texture with these options:
+To adjust the smoke motion, create this instance instead of the one in Quick start, using the same `container` and texture:
 
 ```ts
 const smokeLayer = new SmokeLayer({
@@ -112,7 +112,7 @@ smokeLayer.start();
 
 ## Vue 3
 
-This component uses the same texture URL as Quick start and disposes of the layer on unmount:
+This component uses the same texture URL as the Quick start example and disposes of the layer when it unmounts:
 
 ```vue
 <script setup lang="ts">
@@ -153,10 +153,10 @@ onBeforeUnmount(() => {
 
 ## Browser support
 
-Create the layer in the browser after its container exists. It needs Canvas 2D and `requestAnimationFrame`. The container must have a nonzero width and height, and the texture URL must be accessible to the browser. Cross-origin textures need a server that allows CORS requests.
+Create the layer in the browser once its container is in the DOM. It needs Canvas 2D and `requestAnimationFrame`. The container must have a nonzero width and height, and the texture URL must be accessible to the browser. Cross-origin textures need a server that allows CORS requests.
 
-The layer follows container size and device pixel ratio. It uses `ResizeObserver` when available and falls back to window resize events otherwise. Rendering pauses when the document is hidden and, with `IntersectionObserver`, when the container leaves the viewport.
+The layer adapts to changes in the container size and device pixel ratio. It uses `ResizeObserver` when available and falls back to window resize events otherwise. Rendering pauses when the document is hidden. If `IntersectionObserver` is available, it also pauses when the container leaves the viewport.
 
 ## License
 
-MIT
+[MIT](./LICENSE)
