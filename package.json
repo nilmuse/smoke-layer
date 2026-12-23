@@ -1,8 +1,8 @@
 {
   "name": "smoke-layer",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "Animated Canvas 2D smoke and fog effects for decorative web backgrounds and overlays.",
-  "author": "Max Gordeev <m@nilmuse.com>",
+  "author": "Max Efremov <m@nilmuse.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
